@@ -28,6 +28,11 @@
       "category": "汎用AI",
       "plans": [
         {
+          "name": "Go",
+          "price_jpy": 1200,
+          "cycle": "monthly"
+        },
+        {
           "name": "Plus",
           "price_jpy": 3000,
           "cycle": "monthly"
@@ -41,9 +46,14 @@
           "name": "Pro 200",
           "price_jpy": 30000,
           "cycle": "monthly"
+        },
+        {
+          "name": "Pro 500",
+          "price_jpy": 75000,
+          "cycle": "monthly"
         }
       ],
-      "basis": "公式：Plus $20/月、Proは$100/$200/$500の3段階（$500は省略）",
+      "basis": "公式：Go $8/月、Plus $20/月、Proは$100/$200/$500の3段階（いずれも月払いのみ）",
       "source": "https://help.openai.com/ja-jp/articles/6950777-what-is-chatgpt-plus",
       "genre": "汎用AI・チャット系"
     },
@@ -168,12 +178,37 @@
       "category": "エージェント",
       "plans": [
         {
-          "name": "Pro（入門）",
+          "name": "Pro（4,000クレジット）",
           "price_jpy": 3000,
+          "cycle": "monthly"
+        },
+        {
+          "name": "Pro（8,000クレジット）",
+          "price_jpy": 6000,
+          "cycle": "monthly"
+        },
+        {
+          "name": "Pro（12,000クレジット）",
+          "price_jpy": 9000,
+          "cycle": "monthly"
+        },
+        {
+          "name": "Pro（16,000クレジット）",
+          "price_jpy": 12000,
+          "cycle": "monthly"
+        },
+        {
+          "name": "Pro（20,000クレジット）",
+          "price_jpy": 15000,
+          "cycle": "monthly"
+        },
+        {
+          "name": "Max（40,000クレジット）",
+          "price_jpy": 30000,
           "cycle": "monthly"
         }
       ],
-      "basis": "公式：Pro $20/月から（クレジット量で上位あり）",
+      "basis": "公式：Proは4,000クレジット$20/月から20,000クレジット$100/月まで5段階、Maxは40,000クレジット$200/月から（クレジット量で最大$20,000/月まで。年額払いは約17%引き）",
       "source": "https://help.manus.im/en/articles/11711111-what-is-the-current-membership-pricing-for-manus",
       "genre": "エージェント系"
     },
@@ -191,9 +226,29 @@
           "name": "Plus（年額払い）",
           "price_jpy": 19800,
           "cycle": "yearly"
+        },
+        {
+          "name": "Pro（月額払い）",
+          "price_jpy": 15000,
+          "cycle": "monthly"
+        },
+        {
+          "name": "Pro（年額払い）",
+          "price_jpy": 135000,
+          "cycle": "yearly"
+        },
+        {
+          "name": "Max（月額払い）",
+          "price_jpy": 149850,
+          "cycle": "monthly"
+        },
+        {
+          "name": "Max（年額払い）",
+          "price_jpy": 1348200,
+          "cycle": "yearly"
         }
       ],
-      "basis": "公式：$15/月、年額払い$132/年",
+      "basis": "公式：Plus $15/月・年額払い$132/年、Pro $100/月・年額払い$900/年、Max $999/月・年額払い$8,988/年（初年度割引は除く）",
       "source": "https://fish.audio/plan/",
       "genre": "音声系"
     },
@@ -211,9 +266,19 @@
           "name": "Plus（年額払い）",
           "price_jpy": 35999,
           "cycle": "yearly"
+        },
+        {
+          "name": "Pro（月額払い）",
+          "price_jpy": 37499,
+          "cycle": "monthly"
+        },
+        {
+          "name": "Pro（年額払い）",
+          "price_jpy": 359999,
+          "cycle": "yearly"
         }
       ],
-      "basis": "公式：$24.99/月から、年額払い$239.99/年から（クレジット量で上位あり）",
+      "basis": "公式：Plus $24.99/月から・年額払い$239.99/年から、Pro $249.99/月から・年額払い$2,399.99/年から（クレジット量で上位ティアあり）",
       "source": "https://jpw.genspark.ai/helpcenter/membership-plans",
       "genre": "検索・リサーチ系"
     },
@@ -266,9 +331,19 @@
           "name": "Standard（月額払い）",
           "price_jpy": 4500,
           "cycle": "monthly"
+        },
+        {
+          "name": "Pro（月額払い）",
+          "price_jpy": 9000,
+          "cycle": "monthly"
+        },
+        {
+          "name": "Mega（月額払い）",
+          "price_jpy": 18000,
+          "cycle": "monthly"
         }
       ],
-      "basis": "公式：Basic $10/月、Standard $30/月（年額払いは割引あり）",
+      "basis": "公式：Basic $10/月、Standard $30/月、Pro $60/月、Mega $120/月（年額払いは20%引き）",
       "source": "https://docs.midjourney.com/hc/en-us/articles/27870484040333-Comparing-Midjourney-Plans",
       "genre": "画像生成系"
     },
@@ -286,9 +361,24 @@
           "name": "Creator（月額払い）",
           "price_jpy": 3300,
           "cycle": "monthly"
+        },
+        {
+          "name": "Pro（月額払い）",
+          "price_jpy": 14850,
+          "cycle": "monthly"
+        },
+        {
+          "name": "Scale（月額払い）",
+          "price_jpy": 44850,
+          "cycle": "monthly"
+        },
+        {
+          "name": "Business（月額払い）",
+          "price_jpy": 148500,
+          "cycle": "monthly"
         }
       ],
-      "basis": "公式価格として報じられている金額：Starter $6/月、Creator $22/月（税別、初月販促は除く）",
+      "basis": "公式：Starter $6/月、Creator $22/月、Pro $99/月、Scale $299/月、Business $990/月（税別、初月販促は除く。年額払いは10か月分）",
       "source": "https://elevenlabs.io/pricing",
       "genre": "音声系"
     },
@@ -306,9 +396,29 @@
           "name": "Standard（年額払い）",
           "price_jpy": 21600,
           "cycle": "yearly"
+        },
+        {
+          "name": "Pro（月額払い）",
+          "price_jpy": 5250,
+          "cycle": "monthly"
+        },
+        {
+          "name": "Pro（年額払い）",
+          "price_jpy": 50400,
+          "cycle": "yearly"
+        },
+        {
+          "name": "Max（月額払い）",
+          "price_jpy": 14250,
+          "cycle": "monthly"
+        },
+        {
+          "name": "Max（年額払い）",
+          "price_jpy": 136800,
+          "cycle": "yearly"
         }
       ],
-      "basis": "公式：$15/月、年額払い$144/年相当",
+      "basis": "公式：Standard $15/月・年額払い$144/年、Pro $35/月・年額払い$336/年、Max $95/月・年額払い$912/年（旧Unlimitedは新規受付終了）",
       "source": "https://runway.com/pricing",
       "genre": "動画生成系"
     }
