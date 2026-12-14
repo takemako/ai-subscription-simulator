@@ -12,14 +12,16 @@
   .wrap { max-width: 860px; margin: 0 auto; padding: 24px 16px 64px; }
   h1 { font-size: 24px; margin: 8px 0 4px; }
   .sub { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
   .card.selected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
   .card h3 { margin: 0 0 2px; font-size: 16px; }
   .cat { color: var(--muted); font-size: 12px; margin-bottom: 10px; }
-  .plan { display: flex; align-items: center; gap: 8px; padding: 6px 0; font-size: 14px; cursor: pointer; }
-  .plan input { width: 18px; height: 18px; accent-color: var(--accent); }
-  .plan .price { margin-left: auto; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .plan { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 8px; padding: 8px 0; font-size: 14px; cursor: pointer; }
+  .plan + .plan { border-top: 1px solid var(--line); }
+  .plan input { width: 18px; height: 18px; accent-color: var(--accent); flex: none; margin-top: 1px; }
+  .plan .pname { flex: 1 1 130px; min-width: 130px; line-height: 1.5; }
+  .plan .price { flex: none; margin-left: auto; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; line-height: 1.5; }
   .summary { position: sticky; bottom: 12px; margin-top: 24px; background: var(--ink); color: #fff; border-radius: 14px; padding: 16px 18px; display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: baseline; }
   .summary .big { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; }
   .summary .lbl { font-size: 12px; opacity: .75; }
@@ -67,7 +69,7 @@ function render(){
       const key = svc.id + ':' + i;
       const checked = selected.has(key) ? 'checked' : '';
       const per = p.cycle === 'yearly' ? '年額 ¥' + yen(p.price_jpy) + '（月あたり¥' + yen(p.price_jpy/12) + '）' : '月額 ¥' + yen(p.price_jpy);
-      return '<label class="plan"><input type="checkbox" data-key="' + key + '" ' + checked + '><span>' + p.name + '</span><span class="price">' + per + '</span></label>';
+      return '<label class="plan"><input type="checkbox" data-key="' + key + '" ' + checked + '><span class="pname">' + p.name + '</span><span class="price">' + per + '</span></label>';
     }).join('');
     card.innerHTML = '<h3>' + svc.name + '</h3><div class="cat">' + svc.category + '</div>' + plans + (svc.basis ? '<div class="basis">' + svc.basis + (svc.source ? ' <a href="' + svc.source + '" target="_blank" rel="noopener">出典</a>' : '') + '</div>' : '');
     if (svc.plans.some((_, i) => selected.has(svc.id + ':' + i))) card.classList.add('selected');
