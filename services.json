@@ -20,7 +20,7 @@
       ],
       "basis": "日本向けWeb申込価格として報じられている金額（アプリ内課金は割高）",
       "source": "https://www.itmedia.co.jp/mobile/amp/2611/22/news005.html",
-      "genre": "汎用AI・チャット系"
+      "genre": "AIボット系"
     },
     {
       "id": "chatgpt",
@@ -140,7 +140,7 @@
       ],
       "basis": "X Premium ¥5,280は運営者の加入実績額（2026年12月時点）。2026年10月に統合プラン体系へ移行し、上位はSuper $100/月・Ultra $200/月。旧SuperGrok Heavy（$300/月）は新規受付を終了し既存契約のみ継続",
       "source": "https://grok.com/help/account-and-billing/pricing",
-      "genre": "汎用AI・チャット系"
+      "genre": "AIボット系"
     },
     {
       "id": "perplexity",
