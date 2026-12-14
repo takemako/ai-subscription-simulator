@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIサブスク料金シミュレーター | AIサービスの月額・年額合計を計算</title>
+<meta name="description" content="ChatGPT、Claude、Gemini、MuseなどAIサブスクリプションを選ぶだけで、月額・年額の合計がいくらになるか計算できる無料ツールです。">
+<style>
+  :root { --bg:#f7f7f5; --card:#ffffff; --ink:#1c1c1a; --muted:#6b6b66; --line:#e3e3de; --accent:#5b4bc4; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: -apple-system, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; background:var(--bg); color:var(--ink); }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 24px; margin: 8px 0 4px; }
+  .sub { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+  .card.selected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .card h3 { margin: 0 0 2px; font-size: 16px; }
+  .cat { color: var(--muted); font-size: 12px; margin-bottom: 10px; }
+  .plan { display: flex; align-items: center; gap: 8px; padding: 6px 0; font-size: 14px; cursor: pointer; }
+  .plan input { width: 18px; height: 18px; accent-color: var(--accent); }
+  .plan .price { margin-left: auto; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .summary { position: sticky; bottom: 12px; margin-top: 24px; background: var(--ink); color: #fff; border-radius: 14px; padding: 16px 18px; display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: baseline; }
+  .summary .big { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .summary .lbl { font-size: 12px; opacity: .75; }
+  .summary button { margin-left: auto; background: var(--accent); color:#fff; border:0; border-radius: 8px; padding: 10px 14px; font-size: 14px; cursor: pointer; }
+  .note { color: var(--muted); font-size: 12px; margin-top: 16px; line-height: 1.7; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>AIサブスク料金シミュレーター</h1>
+  <p class="sub">使っている（使いたい）AIサービスにチェックを入れると、月額と年額の合計が出ます。年額プランは月あたり換算も表示します。</p>
+  <div class="grid" id="grid"></div>
+  <div class="summary">
+    <div><div class="lbl">選択中</div><div><span id="count">0</span>件</div></div>
+    <div><div class="lbl">月額合計（年額プランは月換算）</div><div class="big">¥<span id="monthly">0</span></div></div>
+    <div><div class="lbl">年額合計（実際の支払いベース）</div><div class="big">¥<span id="yearly">0</span></div></div>
+    <button id="copyBtn" type="button">結果をコピー</button>
+  </div>
+  <p class="note" id="dataNote"></p>
+  <p class="note">価格は参考価格です。最新の公式価格は各サービスの公式サイトでご確認ください。このツールはタケイノート（pcefan.com）のお役立ちツール試作版です。データは services.json で編集できます。</p>
+</div>
+<script>
+const FALLBACK = {"updated":"2026-12-14","note":"価格データの読み込みに失敗したため、内蔵データを表示しています。","services":[]};
+let DATA = null;
+const selected = new Map(); // key: serviceId:planIdx
+
+function yen(n){ return Math.round(n).toLocaleString('ja-JP'); }
+
+function render(){
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  DATA.services.forEach(svc => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    const plans = svc.plans.map((p, i) => {
+      const key = svc.id + ':' + i;
+      const checked = selected.has(key) ? 'checked' : '';
+      const per = p.cycle === 'yearly' ? '年額 ¥' + yen(p.price_jpy) + '（月あたり¥' + yen(p.price_jpy/12) + '）' : '月額 ¥' + yen(p.price_jpy);
+      return '<label class="plan"><input type="checkbox" data-key="' + key + '" ' + checked + '><span>' + p.name + '</span><span class="price">' + per + '</span></label>';
+    }).join('');
+    card.innerHTML = '<h3>' + svc.name + '</h3><div class="cat">' + svc.category + '</div>' + plans;
+    if (svc.plans.some((_, i) => selected.has(svc.id + ':' + i))) card.classList.add('selected');
+    grid.appendChild(card);
+  });
+  grid.querySelectorAll('input[type=checkbox]').forEach(cb => {
+    cb.addEventListener('change', e => {
+      const key = e.target.dataset.key;
+      if (e.target.checked) selected.set(key, true); else selected.delete(key);
+      render();
+    });
+  });
+  let monthly = 0, yearly = 0, count = 0;
+  selected.forEach((_, key) => {
+    const [sid, idx] = key.split(':');
+    const svc = DATA.services.find(s => s.id === sid);
+    const p = svc.plans[Number(idx)];
+    count++;
+    if (p.cycle === 'yearly') { yearly += p.price_jpy; monthly += p.price_jpy / 12; }
+    else { yearly += p.price_jpy * 12; monthly += p.price_jpy; }
+  });
+  document.getElementById('count').textContent = count;
+  document.getElementById('monthly').textContent = yen(monthly);
+  document.getElementById('yearly').textContent = yen(yearly);
+  document.getElementById('dataNote').textContent = DATA.note + '（データ更新日：' + DATA.updated + '）';
+}
+
+document.getElementById('copyBtn').addEventListener('click', () => {
+  const lines = ['AIサブスク料金シミュレーション結果'];
+  selected.forEach((_, key) => {
+    const [sid, idx] = key.split(':');
+    const svc = DATA.services.find(s => s.id === sid);
+    const p = svc.plans[Number(idx)];
+    lines.push('・' + svc.name + ' ' + p.name + '：' + (p.cycle === 'yearly' ? '年額¥' + yen(p.price_jpy) : '月額¥' + yen(p.price_jpy)));
+  });
+  lines.push('月額合計（年額プランは月換算）：¥' + document.getElementById('monthly').textContent);
+  lines.push('年額合計：¥' + document.getElementById('yearly').textContent);
+  navigator.clipboard.writeText(lines.join('\n')).then(() => {
+    const b = document.getElementById('copyBtn');
+    b.textContent = 'コピーしました';
+    setTimeout(() => b.textContent = '結果をコピー', 1600);
+  });
+});
+
+fetch('services.json').then(r => r.json()).then(d => { DATA = d; render(); })
+  .catch(() => { DATA = FALLBACK; render(); });
+</script>
+</body>
+</html>
