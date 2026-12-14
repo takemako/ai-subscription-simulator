@@ -59,10 +59,20 @@
           "name": "Pro（年額払い）",
           "price_jpy": 30000,
           "cycle": "yearly"
+        },
+        {
+          "name": "Max",
+          "price_jpy": 15000,
+          "cycle": "monthly"
+        },
+        {
+          "name": "Ultra",
+          "price_jpy": 30000,
+          "cycle": "monthly"
         }
       ],
-      "basis": "公式：$20/月、年額払い$200/年（税別）",
-      "source": "https://support.claude.com/en/articles/8325606-what-is-the-pro-plan"
+      "basis": "公式：Pro $20/月・年額払い$200/年、Max $100/月、Ultra $200/月（いずれも税別、月払いのみ）。Maxは旧Max 5x、Ultraは旧Max 20xで、2026年10月に改称",
+      "source": "https://forest.watch.impress.co.jp/docs/news/2153307.html"
     },
     {
       "id": "gemini",
@@ -78,9 +88,19 @@
           "name": "年額プラン",
           "price_jpy": 29000,
           "cycle": "yearly"
+        },
+        {
+          "name": "AI Ultra 5x",
+          "price_jpy": 14500,
+          "cycle": "monthly"
+        },
+        {
+          "name": "AI Ultra 20x",
+          "price_jpy": 32000,
+          "cycle": "monthly"
         }
       ],
-      "basis": "公式（日本）：月額¥2,900。年額¥29,000はログイン画面での報告ベースで要確認",
+      "basis": "公式（日本）：AI Pro 月額¥2,900・年額¥29,000（年額はログイン画面での報告ベースで要確認）、AI Ultra 5x 月額¥14,500、AI Ultra 20x 月額¥32,000（Ultraは月払いのみ）",
       "source": "https://one.google.com/intl/ja_jp/about/"
     },
     {
@@ -92,10 +112,20 @@
           "name": "X Premium",
           "price_jpy": 5280,
           "cycle": "monthly"
+        },
+        {
+          "name": "Super（統合プラン）",
+          "price_jpy": 15000,
+          "cycle": "monthly"
+        },
+        {
+          "name": "Ultra（統合プラン）",
+          "price_jpy": 30000,
+          "cycle": "monthly"
         }
       ],
-      "basis": "運営者の加入実績額（2026年12月時点）",
-      "source": ""
+      "basis": "X Premium ¥5,280は運営者の加入実績額（2026年12月時点）。2026年10月に統合プラン体系へ移行し、上位はSuper $100/月・Ultra $200/月。旧SuperGrok Heavy（$300/月）は新規受付を終了し既存契約のみ継続",
+      "source": "https://grok.com/help/account-and-billing/pricing"
     },
     {
       "id": "perplexity",
@@ -111,10 +141,20 @@
           "name": "Pro（年額払い）",
           "price_jpy": 30000,
           "cycle": "yearly"
+        },
+        {
+          "name": "Max（月額払い）",
+          "price_jpy": 30000,
+          "cycle": "monthly"
+        },
+        {
+          "name": "Max（年額払い）",
+          "price_jpy": 300000,
+          "cycle": "yearly"
         }
       ],
-      "basis": "公式：$20/月、年額払い$200/年",
-      "source": "https://www.perplexity.ai/en-GB/hub/pricing"
+      "basis": "公式：Pro $20/月・年額払い$200/年、Max $200/月・年額払い$2,000/年（年額はWeb申込のみ）",
+      "source": "https://www.perplexity.ai/help-center/en/articles/11680686-perplexity-max"
     },
     {
       "id": "manus",
