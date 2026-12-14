@@ -19,7 +19,8 @@
         }
       ],
       "basis": "日本向けWeb申込価格として報じられている金額（アプリ内課金は割高）",
-      "source": "https://www.itmedia.co.jp/mobile/amp/2611/22/news005.html"
+      "source": "https://www.itmedia.co.jp/mobile/amp/2611/22/news005.html",
+      "genre": "汎用AI・チャット系"
     },
     {
       "id": "chatgpt",
@@ -43,7 +44,8 @@
         }
       ],
       "basis": "公式：Plus $20/月、Proは$100/$200/$500の3段階（$500は省略）",
-      "source": "https://help.openai.com/ja-jp/articles/6950777-what-is-chatgpt-plus"
+      "source": "https://help.openai.com/ja-jp/articles/6950777-what-is-chatgpt-plus",
+      "genre": "汎用AI・チャット系"
     },
     {
       "id": "claude",
@@ -72,7 +74,8 @@
         }
       ],
       "basis": "公式：Pro $20/月・年額払い$200/年、Max $100/月、Ultra $200/月（いずれも税別、月払いのみ）。Maxは旧Max 5x、Ultraは旧Max 20xで、2026年10月に改称",
-      "source": "https://forest.watch.impress.co.jp/docs/news/2153307.html"
+      "source": "https://forest.watch.impress.co.jp/docs/news/2153307.html",
+      "genre": "汎用AI・チャット系"
     },
     {
       "id": "gemini",
@@ -101,7 +104,8 @@
         }
       ],
       "basis": "公式（日本）：AI Pro 月額¥2,900・年額¥29,000（年額はログイン画面での報告ベースで要確認）、AI Ultra 5x 月額¥14,500、AI Ultra 20x 月額¥32,000（Ultraは月払いのみ）",
-      "source": "https://one.google.com/intl/ja_jp/about/"
+      "source": "https://one.google.com/intl/ja_jp/about/",
+      "genre": "汎用AI・チャット系"
     },
     {
       "id": "grok",
@@ -125,7 +129,8 @@
         }
       ],
       "basis": "X Premium ¥5,280は運営者の加入実績額（2026年12月時点）。2026年10月に統合プラン体系へ移行し、上位はSuper $100/月・Ultra $200/月。旧SuperGrok Heavy（$300/月）は新規受付を終了し既存契約のみ継続",
-      "source": "https://grok.com/help/account-and-billing/pricing"
+      "source": "https://grok.com/help/account-and-billing/pricing",
+      "genre": "汎用AI・チャット系"
     },
     {
       "id": "perplexity",
@@ -154,7 +159,8 @@
         }
       ],
       "basis": "公式：Pro $20/月・年額払い$200/年、Max $200/月・年額払い$2,000/年（年額はWeb申込のみ）",
-      "source": "https://www.perplexity.ai/help-center/en/articles/11680686-perplexity-max"
+      "source": "https://www.perplexity.ai/help-center/en/articles/11680686-perplexity-max",
+      "genre": "検索・リサーチ系"
     },
     {
       "id": "manus",
@@ -168,7 +174,8 @@
         }
       ],
       "basis": "公式：Pro $20/月から（クレジット量で上位あり）",
-      "source": "https://help.manus.im/en/articles/11711111-what-is-the-current-membership-pricing-for-manus"
+      "source": "https://help.manus.im/en/articles/11711111-what-is-the-current-membership-pricing-for-manus",
+      "genre": "エージェント系"
     },
     {
       "id": "fish-audio",
@@ -187,7 +194,8 @@
         }
       ],
       "basis": "公式：$15/月、年額払い$132/年",
-      "source": "https://fish.audio/plan/"
+      "source": "https://fish.audio/plan/",
+      "genre": "音声系"
     },
     {
       "id": "genspark",
@@ -206,7 +214,8 @@
         }
       ],
       "basis": "公式：$24.99/月から、年額払い$239.99/年から（クレジット量で上位あり）",
-      "source": "https://jpw.genspark.ai/helpcenter/membership-plans"
+      "source": "https://jpw.genspark.ai/helpcenter/membership-plans",
+      "genre": "検索・リサーチ系"
     },
     {
       "id": "cursor",
@@ -220,7 +229,8 @@
         }
       ],
       "basis": "旧Pro $20/月は新規販売終了。現行はX Subscription Premium ¥5,280/月と報じられており、Grok（X Premium）と同一契約の場合は二重計上に注意",
-      "source": "https://grok.com/help/account-and-billing/pricing"
+      "source": "https://grok.com/help/account-and-billing/pricing",
+      "genre": "コーディング系"
     },
     {
       "id": "github-copilot",
@@ -239,7 +249,8 @@
         }
       ],
       "basis": "公式：Pro $10/月、Pro+ $39/月",
-      "source": "https://docs.github.com/copilot/get-started/plans"
+      "source": "https://docs.github.com/copilot/get-started/plans",
+      "genre": "コーディング系"
     },
     {
       "id": "midjourney",
@@ -258,7 +269,8 @@
         }
       ],
       "basis": "公式：Basic $10/月、Standard $30/月（年額払いは割引あり）",
-      "source": "https://docs.midjourney.com/hc/en-us/articles/27870484040333-Comparing-Midjourney-Plans"
+      "source": "https://docs.midjourney.com/hc/en-us/articles/27870484040333-Comparing-Midjourney-Plans",
+      "genre": "画像生成系"
     },
     {
       "id": "elevenlabs",
@@ -277,7 +289,8 @@
         }
       ],
       "basis": "公式価格として報じられている金額：Starter $6/月、Creator $22/月（税別、初月販促は除く）",
-      "source": "https://elevenlabs.io/pricing"
+      "source": "https://elevenlabs.io/pricing",
+      "genre": "音声系"
     },
     {
       "id": "runway",
@@ -296,7 +309,8 @@
         }
       ],
       "basis": "公式：$15/月、年額払い$144/年相当",
-      "source": "https://runway.com/pricing"
+      "source": "https://runway.com/pricing",
+      "genre": "動画生成系"
     }
   ]
 }
